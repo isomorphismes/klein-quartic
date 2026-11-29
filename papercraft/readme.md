@@ -19,9 +19,23 @@ the 3 left-most pieces on each page, 3 edges go "in" and one goes
 "out".  For the 3 right-most pieces, 3 edges go "out" and one goes
 "in".  Check the pictures to clarify this.
 
-WARNING: Each piece has 2 edges with the same label. This makes
-instructions such as 12B - 13B ambiguous -- which B tab to use?!
-Check the mesh diagram to help you decide.
+The [printable joining key](joining-key.pdf) lists all 84 joins in order for
+the numbered four-page [plain](mesh-0-color.pdf) and [colored](mesh-8-color.pdf)
+templates. Print the key as a separate landscape A4 page. Keep these original
+sheets for the cut and fold lines.
+
+On the printed side, use the neighboring F or E to tell the A tabs apart.
+Use the neighboring F or G to tell the B tabs apart. For `12B-13B` (join 19),
+use 12's B next to F and 13's B next to G. Refer to [the TSV](joins.tsv) for
+piece locations and the one-based OBJ vertices behind each join.
+
+Run `python3 papercraft/build-joining-key.py --check` from the repository root
+to verify the key. The builder reads the original assembly sequence and
+finds where each tab sits in the ordered face boundary of `kq.obj`. It uses
+the face numbering from `kq.py` and the observed letter order from the two
+pinned numbered templates. To regenerate the printable PDF from the
+[SVG source](joining-key.svg), run
+`inkscape papercraft/joining-key.svg --export-filename=papercraft/joining-key.pdf`.
 
 
 For reference, use the interactive software to explore the 3D shape:
